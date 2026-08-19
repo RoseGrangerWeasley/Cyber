@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>星座 · 赛博占卜局</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="beams" aria-hidden="true">
+    <i style="--x:10%;--d:0.4s"></i>
+    <i style="--x:32%;--d:1.6s"></i>
+    <i style="--x:56%;--d:0.8s"></i>
+    <i style="--x:78%;--d:2.3s"></i>
+  </div>
+
+  <header class="topbar">
+    <a class="back-link" href="hall.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5"></path>
+        <path d="m12 19-7-7 7-7"></path>
+      </svg>
+      返回大厅
+    </a>
+    <button id="soundToggle" class="sound-toggle" type="button" aria-label="声音开关">
+      <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6 9H2v6h4l5 4z"></path>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6 9H2v6h4l5 4z"></path>
+        <path d="m22 9-6 6"></path>
+        <path d="m16 9 6 6"></path>
+      </svg>
+    </button>
+  </header>
+
+  <main class="page">
+    <div class="page-head fade-in">
+      <p class="eyebrow">STELLAR SIGN</p>
+      <h2>星座运势</h2>
+      <p>输入你的生日，点亮星座，并生成一份属于此刻的近期运势报告。</p>
+    </div>
+
+    <div class="tool">
+      <section id="inputStep">
+        <p class="step-label">STEP 01 · 输入生日</p>
+        <h3>你的出生日期是？</h3>
+        <p class="hint">算法将根据日期识别你的太阳星座。</p>
+        <form id="zodiacForm" class="zodiac-form">
+          <label for="birthday">出生日期</label>
+          <input id="birthday" type="date" required min="1900-01-01" max="2099-12-31">
+          <button class="btn btn-primary" type="submit" data-sound="whoosh">推演星盘</button>
+        </form>
+      </section>
+
+      <section id="resultStep" class="hidden">
+        <p class="step-label">STEP 02 · 运势报告</p>
+        <h3 id="resultTitle">你的星盘报告</h3>
+        <div class="sign-result">
+          <div class="sign-badge">
+            <div class="sign-symbol" id="signSymbol"></div>
+            <h4 id="signName"></h4>
+            <p class="sign-date" id="signDate"></p>
+            <div class="sign-meta">
+              <span id="signElement"></span>
+              <span id="signPlanet"></span>
+            </div>
+          </div>
+          <div>
+            <p class="hint" id="signTrait" style="margin-bottom:0;"></p>
+            <div class="fortune-list" id="fortuneList"></div>
+            <div class="fortune-note" id="fortuneNote"></div>
+            <div id="zodiacChart" class="chart-panel hidden">
+              <h4>运势数据视图</h4>
+              <p class="panel-sub">由星盘算法映射生成的近期能量指数</p>
+              <div class="chart-grid">
+                <div class="chart-box"><h5>五大运势指数</h5><div id="fortuneBars"></div></div>
+                <div class="chart-box"><h5>未来七天能量曲线</h5><div id="weekTrend"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="resetZodiac" class="btn btn-primary" type="button" data-sound="chime">重新推演</button>
+          <a class="btn" href="hall.html" data-sound="whoosh">返回大厅</a>
+        </div>
+      </section>
+
+      <div id="scanner" class="scanner hidden">
+        <div class="scanner-inner">
+          <h3>星盘推演中</h3>
+          <div class="scanner-line"></div>
+          <p>正在读取行星相位与星座特征库</p>
+          <span class="percent" id="scanPercent">0%</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/particles.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/zodiac-data.js"></script>
+  <script src="js/zodiac.js"></script>
+</body>
+</html>

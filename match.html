@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>双人匹配 · 赛博占卜局</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="beams" aria-hidden="true">
+    <i style="--x:12%;--d:0.6s"></i>
+    <i style="--x:36%;--d:1.4s"></i>
+    <i style="--x:62%;--d:0.9s"></i>
+    <i style="--x:84%;--d:2.1s"></i>
+  </div>
+
+  <header class="topbar">
+    <a class="back-link" href="hall.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5"></path>
+        <path d="m12 19-7-7 7-7"></path>
+      </svg>
+      返回大厅
+    </a>
+    <button id="soundToggle" class="sound-toggle" type="button" aria-label="声音开关">
+      <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6 9H2v6h4l5 4z"></path>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6 9H2v6h4l5 4z"></path>
+        <path d="m22 9-6 6"></path>
+        <path d="m16 9 6 6"></path>
+      </svg>
+    </button>
+  </header>
+
+  <main class="page">
+    <div class="page-head fade-in">
+      <p class="eyebrow">DUAL MATCH</p>
+      <h2>双人匹配</h2>
+      <p>输入两个人的生日、时辰与 MBTI，从星座、生辰八字、性格三个维度综合分析契合度。</p>
+    </div>
+
+    <div class="tool">
+      <div class="mode-switch">
+        <button id="modeReal" class="mode-btn is-active" type="button" data-sound="pick">真人双人匹配</button>
+        <button id="modeCp" class="mode-btn" type="button" data-sound="pick">名人 CP 测试</button>
+      </div>
+
+      <section id="inputStep">
+        <p class="step-label">STEP 01 · 录入双方信息</p>
+        <h3>你们的基础档案</h3>
+        <p class="hint">资料库已收录历史人物、当代内娱与欧美圈艺人：直接输入姓名即可自动读取档案，出生日期与 MBTI 可留空；未收录人物请手动填写。生辰八字为简化推算，仅作娱乐参考。</p>
+        <form id="matchForm">
+          <div class="match-form-grid">
+            <div class="person-form">
+              <h4>TA · 第一人</h4>
+              <div class="field">
+                <label for="aName">称呼</label>
+                <input id="aName" type="text" maxlength="12" placeholder="例如：小星" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="aDate">出生日期（可留空）</label>
+                <input id="aDate" type="date" min="1000-01-01" max="2099-12-31">
+              </div>
+              <div class="field">
+                <label for="aHour">出生时辰</label>
+                <select id="aHour">
+                  <option value="6">午时 11:00 - 13:00</option>
+                  <option value="0">子时 23:00 - 01:00</option>
+                  <option value="1">丑时 01:00 - 03:00</option>
+                  <option value="2">寅时 03:00 - 05:00</option>
+                  <option value="3">卯时 05:00 - 07:00</option>
+                  <option value="4">辰时 07:00 - 09:00</option>
+                  <option value="5">巳时 09:00 - 11:00</option>
+                  <option value="7">未时 13:00 - 15:00</option>
+                  <option value="8">申时 15:00 - 17:00</option>
+                  <option value="9">酉时 17:00 - 19:00</option>
+                  <option value="10">戌时 19:00 - 21:00</option>
+                  <option value="11">亥时 21:00 - 23:00</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="aMbti">MBTI（可留空）</label>
+                <select id="aMbti">
+                  <option value="random">未测 · 随机生成</option>
+                  <option value="INTJ">INTJ 建筑师</option>
+                  <option value="INTP">INTP 逻辑学家</option>
+                  <option value="ENTJ">ENTJ 指挥官</option>
+                  <option value="ENTP">ENTP 辩论家</option>
+                  <option value="INFJ">INFJ 提倡者</option>
+                  <option value="INFP">INFP 调停者</option>
+                  <option value="ENFJ">ENFJ 主人公</option>
+                  <option value="ENFP">ENFP 竞选者</option>
+                  <option value="ISTJ">ISTJ 物流师</option>
+                  <option value="ISFJ">ISFJ 守卫者</option>
+                  <option value="ESTJ">ESTJ 总经理</option>
+                  <option value="ESFJ">ESFJ 执政官</option>
+                  <option value="ISTP">ISTP 鉴赏家</option>
+                  <option value="ISFP">ISFP 探险家</option>
+                  <option value="ESTP">ESTP 企业家</option>
+                  <option value="ESFP">ESFP 表演者</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="person-form">
+              <h4>TA · 第二人</h4>
+              <div class="field">
+                <label for="bName">称呼</label>
+                <input id="bName" type="text" maxlength="12" placeholder="例如：小月" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="bDate">出生日期（可留空）</label>
+                <input id="bDate" type="date" min="1000-01-01" max="2099-12-31">
+              </div>
+              <div class="field">
+                <label for="bHour">出生时辰</label>
+                <select id="bHour">
+                  <option value="6">午时 11:00 - 13:00</option>
+                  <option value="0">子时 23:00 - 01:00</option>
+                  <option value="1">丑时 01:00 - 03:00</option>
+                  <option value="2">寅时 03:00 - 05:00</option>
+                  <option value="3">卯时 05:00 - 07:00</option>
+                  <option value="4">辰时 07:00 - 09:00</option>
+                  <option value="5">巳时 09:00 - 11:00</option>
+                  <option value="7">未时 13:00 - 15:00</option>
+                  <option value="8">申时 15:00 - 17:00</option>
+                  <option value="9">酉时 17:00 - 19:00</option>
+                  <option value="10">戌时 19:00 - 21:00</option>
+                  <option value="11">亥时 21:00 - 23:00</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bMbti">MBTI（可留空）</label>
+                <select id="bMbti">
+                  <option value="random">未测 · 随机生成</option>
+                  <option value="INTJ">INTJ 建筑师</option>
+                  <option value="INTP">INTP 逻辑学家</option>
+                  <option value="ENTJ">ENTJ 指挥官</option>
+                  <option value="ENTP">ENTP 辩论家</option>
+                  <option value="INFJ">INFJ 提倡者</option>
+                  <option value="INFP">INFP 调停者</option>
+                  <option value="ENFJ">ENFJ 主人公</option>
+                  <option value="ENFP">ENFP 竞选者</option>
+                  <option value="ISTJ">ISTJ 物流师</option>
+                  <option value="ISFJ">ISFJ 守卫者</option>
+                  <option value="ESTJ">ESTJ 总经理</option>
+                  <option value="ESFJ">ESFJ 执政官</option>
+                  <option value="ISTP">ISTP 鉴赏家</option>
+                  <option value="ISFP">ISFP 探险家</option>
+                  <option value="ESTP">ESTP 企业家</option>
+                  <option value="ESFP">ESFP 表演者</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="dim-select">
+            <p>选择分析维度（可多选，推荐全选）：</p>
+            <label class="check-chip"><input type="checkbox" id="useZodiac" checked><span>星座</span></label>
+            <label class="check-chip"><input type="checkbox" id="useBazi" checked><span>生辰八字</span></label>
+            <label class="check-chip"><input type="checkbox" id="useMbti" checked><span>MBTI</span></label>
+            <p class="dim-hint" id="dimHint"></p>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" type="submit" data-sound="whoosh">开始综合匹配</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="cpStep" class="hidden">
+        <p class="step-label">STEP 01 · 输入两个名字</p>
+        <h3>测一对著名 CP</h3>
+        <p class="hint">输入两个人物名字：优先检索经典 CP 资料库；若该组合未收录，但双方都有个人档案，会自动改用双方档案（星座 / 八字 / MBTI / 性格经历）做匹配分析；两者都没有时才会提示未找到。</p>
+        <div class="sample-cps">
+          <span>试试：</span>
+          <button type="button" class="sample-chip" data-a="罗恩" data-b="赫敏">罗恩 × 赫敏</button>
+          <button type="button" class="sample-chip" data-a="刘备" data-b="曹操">刘备 × 曹操</button>
+          <button type="button" class="sample-chip" data-a="伏地魔" data-b="林黛玉">伏地魔 × 林黛玉</button>
+          <button type="button" class="sample-chip" data-a="霉霉" data-b="Tom Holland">霉霉 × Tom Holland</button>
+          <button type="button" class="sample-chip" data-a="肖战" data-b="王一博">肖战 × 王一博</button>
+        </div>
+        <form id="cpForm" class="cp-form">
+          <div class="cp-form-grid">
+            <div class="field">
+              <label for="cpA">角色 / 人物 A</label>
+              <input id="cpA" type="text" maxlength="20" placeholder="例如：贾宝玉" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="cpB">角色 / 人物 B</label>
+              <input id="cpB" type="text" maxlength="20" placeholder="例如：林黛玉" autocomplete="off">
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit" data-sound="whoosh">测试这对 CP</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="cpResult" class="hidden">
+        <p class="step-label">STEP 02 · CP 匹配报告</p>
+        <h3 id="cpTitle">经典 CP 报告</h3>
+        <div id="cpNotFound" class="cp-notfound hidden">
+          <h4>没有找到这对 CP</h4>
+          <p id="cpNotFoundText"></p>
+          <p class="hint" style="margin-bottom:0;">可以换一对试试，例如：罗恩 / 赫敏、李白 / 杜甫、福尔摩斯 / 华生。</p>
+        </div>
+        <div id="cpReportBody">
+          <p id="cpNotice" class="cp-notice hidden"></p>
+          <div class="cp-hero">
+            <div class="cp-badge">
+              <span class="cp-source" id="cpSource"></span>
+              <h4 id="cpNames"></h4>
+              <p id="cpType"></p>
+              <p class="cp-desc" id="cpDesc"></p>
+              <div id="cpTags" class="keyword-tags" style="justify-content:center;"></div>
+            </div>
+            <div class="score-wrap">
+              <div class="score-ring">
+                <svg viewBox="0 0 150 150">
+                  <circle cx="75" cy="75" r="62" fill="rgba(13,18,53,0.7)" stroke="rgba(139,92,246,0.3)" stroke-width="6"></circle>
+                  <circle id="cpScoreRing" cx="75" cy="75" r="62" fill="none" stroke="#38e1ff" stroke-width="6" stroke-linecap="round" stroke-dasharray="389.56" stroke-dashoffset="389.56" style="transition: stroke-dashoffset 1.3s cubic-bezier(.2,.7,.2,1); filter: drop-shadow(0 0 8px rgba(56,225,255,.7));"></circle>
+                </svg>
+                <div class="score-number"><strong id="cpScore">0</strong><span>CP 契合度</span></div>
+              </div>
+              <p id="cpTagline" class="score-tagline"></p>
+            </div>
+          </div>
+          <div class="chart-panel">
+            <h4>CP 数据视图</h4>
+            <p class="panel-sub">从默契、戏剧性、长久度等维度生成的趣味分析</p>
+            <div class="chart-grid">
+              <div class="chart-box"><h5>关系维度</h5><div id="cpBars"></div></div>
+              <div class="chart-box"><h5>情感能量曲线</h5><div id="cpSpark"></div></div>
+            </div>
+          </div>
+          <div class="match-sections">
+            <section>
+              <h4>这对 CP 的课题</h4>
+              <div id="cpProblems" class="problem-list"></div>
+            </section>
+            <section>
+              <h4>相处提示</h4>
+              <div id="cpAdvice" class="advice-list"></div>
+              <div style="margin-top:18px;">
+                <h4>风格标签</h4>
+                <div id="cpStyleTags" class="keyword-tags"></div>
+              </div>
+            </section>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="cpAgainBtn" class="btn btn-primary" type="button" data-sound="chime">再测一对</button>
+          <a class="btn" href="hall.html" data-sound="whoosh">返回大厅</a>
+        </div>
+      </section>
+
+      <section id="resultStep" class="hidden">
+        <p class="step-label">STEP 02 · 综合匹配报告</p>
+        <h3>双人契合度报告</h3>
+        <div class="match-hero">
+          <div id="personaA"></div>
+          <div class="score-wrap">
+            <div class="score-ring">
+              <svg viewBox="0 0 150 150">
+                <circle cx="75" cy="75" r="62" fill="rgba(13,18,53,0.7)" stroke="rgba(139,92,246,0.3)" stroke-width="6"></circle>
+                <circle id="scoreRing" cx="75" cy="75" r="62" fill="none" stroke="#ec4899" stroke-width="6" stroke-linecap="round" stroke-dasharray="389.56" stroke-dashoffset="389.56" style="transition: stroke-dashoffset 1.3s cubic-bezier(.2,.7,.2,1); filter: drop-shadow(0 0 8px rgba(236,72,153,.7));"></circle>
+              </svg>
+              <div class="score-number"><strong id="matchScore">0</strong><span>综合契合度</span></div>
+            </div>
+            <p id="matchTagline" class="score-tagline"></p>
+          </div>
+          <div id="personaB"></div>
+        </div>
+
+        <div class="profile-panel">
+          <h4>双方人物档案</h4>
+          <p class="panel-sub">资料库收录的人物会展示生平、成长经历与推测 MBTI；未收录人物按填写信息分析。</p>
+          <div class="profile-grid">
+            <div class="profile-card" id="profileCardA"></div>
+            <div class="profile-card" id="profileCardB"></div>
+          </div>
+        </div>
+
+        <div id="cpPrototype" class="prototype-panel hidden">
+          <h4>趣味参考 · 你们像哪对经典 CP？</h4>
+          <p class="panel-sub" id="cpProtoSub"></p>
+          <p id="cpProtoMissing" class="hidden"></p>
+          <div id="cpProtoBody">
+            <div class="prototype-body">
+              <div class="prototype-names" id="cpProtoNames"></div>
+              <div class="prototype-meta">
+                <span class="tag" id="cpProtoSource"></span>
+                <span class="tag" id="cpProtoSimilarity"></span>
+              </div>
+              <p id="cpProtoDesc"></p>
+              <p id="cpProtoWhy"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <h4>匹配数据总览</h4>
+          <p class="panel-sub">各维度得分与双方五行能量分布</p>
+          <div class="chart-grid">
+            <div class="chart-box"><h5>分析维度得分</h5><div id="aspectBars"></div></div>
+            <div class="chart-box"><h5 id="baziTitleA">TA 1 五行分布</h5><div id="baziBarsA"></div></div>
+            <div class="chart-box"><h5 id="baziTitleB">TA 2 五行分布</h5><div id="baziBarsB"></div></div>
+            <div class="chart-box"><h5>关系能量波动</h5><div id="energySpark"></div></div>
+          </div>
+        </div>
+
+        <div class="match-sections">
+          <section>
+            <h4>可能遇到的问题</h4>
+            <div id="problemList" class="problem-list"></div>
+          </section>
+          <section>
+            <h4>相处建议</h4>
+            <div id="adviceList" class="advice-list"></div>
+            <div style="margin-top:18px;">
+              <h4>默契关键词</h4>
+              <div id="matchTags" class="keyword-tags"></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="actions">
+          <button id="againBtn" class="btn btn-primary" type="button" data-sound="chime">再测一次</button>
+          <a class="btn" href="hall.html" data-sound="whoosh">返回大厅</a>
+        </div>
+      </section>
+
+      <div id="scanner" class="scanner hidden">
+        <div class="scanner-inner">
+          <h3>双人数据比对中</h3>
+          <div class="scanner-line"></div>
+          <p>正在比对星座相位、五行命盘与性格特征</p>
+          <span class="percent" id="scanPercent">0%</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/particles.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/persona-art.js"></script>
+  <script src="js/zodiac-data.js"></script>
+  <script src="js/mbti-data.js"></script>
+  <script src="js/person-data.js"></script>
+  <script src="js/match-data.js"></script>
+  <script src="js/cp-data.js"></script>
+  <script src="js/match.js"></script>
+</body>
+</html>

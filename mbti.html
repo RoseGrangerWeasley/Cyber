@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MBTI · 赛博占卜局</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="beams" aria-hidden="true">
+    <i style="--x:15%;--d:0.9s"></i>
+    <i style="--x:40%;--d:1.8s"></i>
+    <i style="--x:64%;--d:0.5s"></i>
+    <i style="--x:86%;--d:2.4s"></i>
+  </div>
+
+  <header class="topbar">
+    <a class="back-link" href="hall.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5"></path>
+        <path d="m12 19-7-7 7-7"></path>
+      </svg>
+      返回大厅
+    </a>
+    <button id="soundToggle" class="sound-toggle" type="button" aria-label="声音开关">
+      <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6 9H2v6h4l5 4z"></path>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6 9H2v6h4l5 4z"></path>
+        <path d="m22 9-6 6"></path>
+        <path d="m16 9 6 6"></path>
+      </svg>
+    </button>
+  </header>
+
+  <main class="page">
+    <div class="page-head fade-in">
+      <p class="eyebrow">PERSONA TEST</p>
+      <h2>MBTI 人格测试</h2>
+      <p>12 道题，四组维度，定位你的思维偏好与人格档案。</p>
+    </div>
+
+    <div class="tool">
+      <section id="startStep" class="quiz-start">
+        <p class="step-label" style="justify-content:center;">STEP 01 · 开始测试</p>
+        <h3>探索你的思维代码</h3>
+        <p>每题没有对错，凭第一直觉作答即可。完成后你将获得四字母人格类型、性格描述与潜能档案。</p>
+        <button id="startBtn" class="btn btn-primary" type="button" data-sound="whoosh">开始测试</button>
+      </section>
+
+      <section id="quizStep" class="hidden">
+        <div class="quiz-meta">
+          <p class="q-count"><strong id="qIndex">1</strong> / 12</p>
+          <div class="progress-track" aria-hidden="true"><i id="progressBar"></i></div>
+        </div>
+        <div class="question">
+          <h3 id="qText"></h3>
+        </div>
+        <div class="options" id="options"></div>
+      </section>
+
+      <section id="resultStep" class="hidden">
+        <div class="mbti-result">
+          <p class="step-label" style="justify-content:center;">STEP 03 · 人格档案</p>
+          <div id="personaPortrait" class="persona-portrait"></div>
+          <span class="type-code" id="typeCode"></span>
+          <h3 id="typeName"></h3>
+          <p class="type-desc" id="typeDesc"></p>
+          <div id="typeTags" class="keyword-tags" style="justify-content:center;margin-bottom:18px;"></div>
+          <div class="mbti-dim" id="dimensions"></div>
+          <div class="result-blocks">
+            <div class="result-block">
+              <h4>核心优势</h4>
+              <p id="strengths"></p>
+            </div>
+            <div class="result-block">
+              <h4>适合方向</h4>
+              <p id="career"></p>
+            </div>
+            <div class="result-block">
+              <h4>情感模式</h4>
+              <p id="love"></p>
+            </div>
+            <div class="result-block">
+              <h4>成长提示</h4>
+              <p>了解自己的偏好之后，试着在相反维度上多练习一点点，你会变得更完整。</p>
+            </div>
+          </div>
+          <div class="actions" style="justify-content:center;">
+            <button id="retakeBtn" class="btn btn-primary" type="button" data-sound="chime">重新测试</button>
+            <button id="copyBtn" class="btn" type="button" data-sound="pick">复制结果</button>
+          </div>
+          <p class="copy-note" id="copyNote"></p>
+        </div>
+      </section>
+
+      <div id="scanner" class="scanner hidden">
+        <div class="scanner-inner">
+          <h3>人格数据解析中</h3>
+          <div class="scanner-line"></div>
+          <p>正在匹配十六型人格特征库</p>
+          <span class="percent" id="scanPercent">0%</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/particles.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/persona-art.js"></script>
+  <script src="js/mbti-data.js"></script>
+  <script src="js/mbti.js"></script>
+</body>
+</html>
